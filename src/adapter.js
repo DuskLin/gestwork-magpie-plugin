@@ -1,6 +1,8 @@
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { connectionEntries, decodeConfigScalar, modelIds, restorationEntries, safeError } from "./config.js"
+import { ensureInstalledMarker } from "./data-homes.js"
 import { discoverKeel } from "./keel-client.js"
 import { findDatabase, syncModelArchive } from "./model-archive.js"
 
@@ -219,6 +221,11 @@ export class KeelAdapter {
   }
 
   async start() {
+    try {
+      ensureInstalledMarker({ home: os.homedir(), connectionFile: this.file })
+    } catch (error) {
+      this.reportError(error)
+    }
     try {
       fs.mkdirSync(path.dirname(this.file), { recursive: true })
       this.watcher = fs.watch(path.dirname(this.file), { persistent: false }, (_event, name) => {

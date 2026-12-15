@@ -5,8 +5,9 @@ export const agent = {
   id: "gestaworks",
   name: "GestaWorks",
   config: "~/.config/magpie-gestaworks/connection.json",
-  // Legacy Hong's stable desktop data directory. Current Keel releases keep
-  // a ~/.hong symlink to ~/.keel, so this detects both old and new installs.
+  // Magpie can probe only one directory. ~/.hong covers Hong itself and a
+  // symlink to ~/.keel. When only ~/.keel exists, the host plants a
+  // disconnected connection file so this row still appears.
   dir: "~/.hong",
   model: "model",
   ua: ["gestaworks", "keel"],
